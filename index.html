@@ -1,1 +1,159 @@
-<div class='tableauPlaceholder' id='viz1797802615144' style='position: relative'><noscript><a href='#'><img alt='Dashboard 1 ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Ph&#47;PhonePePulseDashboard_17976604720490&#47;Dashboard1&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='PhonePePulseDashboard_17976604720490&#47;Dashboard1' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Ph&#47;PhonePePulseDashboard_17976604720490&#47;Dashboard1&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div>                <script type='text/javascript'>                    var divElement = document.getElementById('viz1797802615144');                    var vizElement = divElement.getElementsByTagName('object')[0];                    if ( divElement.offsetWidth > 800 ) { vizElement.style.width='100%';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';} else if ( divElement.offsetWidth > 500 ) { vizElement.style.width='100%';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';} else { vizElement.style.width='100%';vizElement.style.height='2977px';}                     var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhonePe Pulse Data Visualization | Rajeswaran R</title>
+<meta name="description" content="Interactive Tableau dashboard on digital payment transactions, users and devices across India, built from PhonePe Pulse data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c1233; --muted:#5d5473; --violet:#5f259f; --deep:#2a0f4d;
+  --wash:#f4effb; --line:#ddd3ec; --paper:#ffffff; --gold:#f2b84b;
+  --head:"Sora","Segoe UI",system-ui,sans-serif;
+  --body:"DM Sans","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.05rem/1.65 var(--body)}
+a{color:var(--violet)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* top */
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-weight:500}
+.top a{text-decoration:none;color:var(--ink)}
+.top nav{display:flex;gap:22px}
+.top nav a:hover{color:var(--violet)}
+
+/* hero: the headline is the typographic moment */
+.hero{padding:34px 0 40px}
+h1{font:700 clamp(2.2rem,5.6vw,4.2rem)/1.04 var(--head);letter-spacing:-.025em;margin:0 0 18px;max-width:14em;color:var(--deep)}
+.lede{max-width:40em;color:var(--muted);font-size:1.15rem;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--violet)}
+.btn.main{background:var(--violet);color:#fff}
+.btn.main:hover{background:var(--deep);border-color:var(--deep)}
+.btn.alt{color:var(--violet);background:transparent}
+.btn.alt:hover{background:var(--wash)}
+
+/* dashboard band */
+.stage{background:var(--deep);padding:34px 0 30px}
+.frame{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.frame iframe{display:block;width:100%;height:920px;border:0}
+.stage p{color:#d9c9f3;margin:14px 0 0;font-size:.95rem}
+.stage p a{color:var(--gold)}
+
+/* content */
+section{padding:56px 0 8px}
+h2{font:700 1.7rem/1.2 var(--head);margin:0 0 20px;color:var(--deep);letter-spacing:-.01em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:13px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+th{font-weight:500;color:var(--muted);width:55%}
+td{font:700 1.2rem var(--head);color:var(--violet)}
+ul.plain{margin:0;padding-left:1.1em}
+ul.plain li{margin-bottom:12px}
+dl{margin:0}
+dt{font-weight:700;color:var(--deep);margin-top:14px}
+dd{margin:2px 0 0;color:var(--muted)}
+.note{background:var(--wash);border-left:4px solid var(--violet);padding:14px 18px;border-radius:0 10px 10px 0;margin-top:22px;color:var(--ink)}
+footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+@media (max-width:820px){
+  .cols{grid-template-columns:1fr;gap:32px}
+  .frame iframe{height:760px}
+  .top nav{gap:14px;font-size:.95rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a href="#top"><strong>Rajeswaran R</strong></a>
+  <nav aria-label="Page links">
+    <a href="#dashboard">Dashboard</a>
+    <a href="#insights">Insights</a>
+    <a href="#controls">Controls</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <h1>How India pays: PhonePe Pulse, explored in Tableau</h1>
+    <p class="lede">An interactive dashboard on digital payment value, transaction counts, average ticket size and phone brands across Indian states and districts, built from cleaned PhonePe Pulse data.</p>
+    <div class="cta">
+      <a class="btn main" href="#dashboard">Explore the dashboard</a>
+      <a class="btn alt" href="https://public.tableau.com/app/profile/rajeswaran.r/viz/PhonePePulseDashboard_17976604720490/DeviceShare?publish=yes" target="_blank" rel="noopener">Open on Tableau Public</a>
+      <a class="btn alt" href="https://github.com/rajeslive2613/phonepe-pulse-tableau-dashboard" target="_blank" rel="noopener">View the repository</a>
+    </div>
+  </div>
+
+  <div class="stage" id="dashboard">
+    <div class="wrap">
+      <div class="frame">
+        <iframe
+          title="PhonePe Pulse interactive Tableau dashboard"
+          src="https://public.tableau.com/views/PhonePePulseDashboard_17976604720490/Dashboard1?:embed=y&:showVizHome=no&:display_count=n&:origin=viz_share_link"
+          loading="lazy" allowfullscreen></iframe>
+      </div>
+      <p>Dashboard not loading, or on a phone? <a href="https://public.tableau.com/app/profile/rajeswaran.r/viz/PhonePePulseDashboard_17976604720490/DeviceShare?publish=yes" target="_blank" rel="noopener">Open it on Tableau Public</a>.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section id="insights">
+      <h2>What the data shows</h2>
+      <div class="cols">
+        <div>
+          <table>
+            <caption class="sr" style="position:absolute;left:-9999px">2022 totals</caption>
+            <tr><th scope="row">Transaction value in 2022</th><td>₹64.27 lakh crore</td></tr>
+            <tr><th scope="row">Transactions in 2022</th><td>39.30 billion</td></tr>
+            <tr><th scope="row">Average transaction value</th><td>₹1,635</td></tr>
+          </table>
+        </div>
+        <ul class="plain">
+          <li>Payments in 2022 were high-volume and mid-value: about 39 billion transactions at an average of ₹1,635.</li>
+          <li>In the first quarter of 2022, Xiaomi had the most registered users (88.4M), followed by Vivo (77.2M) and Samsung (65.9M).</li>
+          <li>Year-on-year transaction growth stayed above 95% in every year from 2019 to 2022.</li>
+          <li>A few states account for most of the value, so growth is concentrated. Use the Compare view to rank states or transaction types for any period.</li>
+        </ul>
+      </div>
+      <p class="note">Brand and device data ends at 2022 Q1, so the Device Share chart is empty for later quarters.</p>
+    </section>
+
+    <section id="controls">
+      <h2>Ten controls, one dashboard</h2>
+      <div class="cols">
+        <dl>
+          <dt>Year and Quarter</dt><dd>Choose the period for the KPIs, map and comparison.</dd>
+          <dt>State and District</dt><dd>Zoom from the national view down to one district.</dd>
+          <dt>Select Metric</dt><dd>Switch between amount, number of transactions and average transaction value.</dd>
+          <dt>Top N</dt><dd>Show the top 5, 10 or more districts.</dd>
+          <dt>Brand</dt><dd>Filter the device chart to the phone brands you care about.</dd>
+        </dl>
+        <dl>
+          <dt>Compare By</dt><dd>Rank states or transaction types side by side.</dd>
+          <dt>Select Period</dt><dd>Pick a quarter such as 2022 Q4 and see the trend up to it.</dd>
+          <dt>Device Metric</dt><dd>View phone brands by registered users or by share of users.</dd>
+          <dt>Built with</dt><dd>Tableau Public, with four cleaned datasets: map transactions, map users, aggregated transactions and aggregated users.</dd>
+        </dl>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Rajeswaran R · Internship project</span>
+    <span><a href="https://github.com/rajeslive2613" target="_blank" rel="noopener">GitHub</a> · <a href="https://public.tableau.com/app/profile/rajeswaran.r" target="_blank" rel="noopener">Tableau Public</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
